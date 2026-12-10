@@ -6,24 +6,8 @@ import Schedule from "../models/Schedule.js";
 import Customer from "../models/Customer.js";
 
 
-//creating customer
+//creating customer / register customer
 
-//26/11/16
-//continuar daq , ao cliente ser criado , precisamos de alguma forma criar um token que vai identfcar ele e os seus dados ,
-//assim ao cliente marcar o horario , o req.customer irá preenchelo automaticamente **resolvido
-
-//30/11/26
-/*
-precisamos criar um controller para numero novo , criar novo cliente
-//se o numero ja estiver resgistrado , apenas fazer login 
-//o numero de cada cliente servirá para se registrar e criar login , a api não usará um sistema forte de segurança 
-
-**corrigido , agora o cliente marca o horário atraves do req.customer
-
---continuar validação de dados de login
-*/
-
-//controller para registro/login de cliente
 
 export const customerRegister = async (req,res) => {
     try{
@@ -185,10 +169,12 @@ export const avaliableBookings = async(req,res) => {
 
         const avaliableBookings = data.map(el => {
              const weekday = el.weekDay
+             const date = el.date
              const avaliable = el.bookings.filter(item => item.customer === null && item.service === null)
 
              return{
                 weekDay : weekday,
+                date : date,
                 bookings : avaliable
              }
 
@@ -386,7 +372,8 @@ export const mySchedules = async (req,res) => {
         const bookings = 
         schedules.map(el => {
             const weekday = el.weekDay;
-            const booking = el.bookings
+            const booking = el.bookings;
+            const date = el.date
             
             .filter(item => 
                 item.customer?.toString() === id.toString()
@@ -398,6 +385,7 @@ export const mySchedules = async (req,res) => {
 
                 return {
                     time : time , 
+                    date : date,
                     service : service
                 }
             })
